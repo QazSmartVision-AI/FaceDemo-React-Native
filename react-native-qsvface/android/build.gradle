@@ -1,0 +1,52 @@
+ext.Qsvface = [
+  minSdkVersion: 24,
+  compileSdkVersion: 36
+]
+
+ext.getExtOrDefault = { prop ->
+  if (rootProject.ext.has(prop)) {
+    return rootProject.ext.get(prop)
+  }
+
+  return Qsvface[prop]
+}
+
+
+apply plugin: "com.android.library"
+
+if (project.extensions.findByName("kotlin") == null) {
+  apply plugin: "kotlin-android"
+}
+
+
+apply plugin: "com.facebook.react"
+
+android {
+  namespace "ai.qazsmartvision.qsvface"
+
+  compileSdkVersion getExtOrDefault("compileSdkVersion")
+
+  defaultConfig {
+    minSdkVersion getExtOrDefault("minSdkVersion")
+    // The Face SDK is built for ARM devices only.
+    ndk { abiFilters "arm64-v8a", "armeabi-v7a" }
+  }
+}
+
+// Make the bundled Face SDK Maven repo visible to every project, so the consuming app can
+// resolve this module's transitive SDK dependency.
+rootProject.allprojects {
+  repositories {
+    maven { url "${new File(projectDir, "libs/maven").absolutePath}" }
+  }
+}
+
+dependencies {
+  implementation "com.facebook.react:react-android"
+  implementation "ai.qazsmartvision:qsvface-basic:1.0.0"
+  implementation "androidx.exifinterface:exifinterface:1.4.1"
+  implementation "androidx.camera:camera-core:1.4.2"
+  implementation "androidx.camera:camera-camera2:1.4.2"
+  implementation "androidx.camera:camera-lifecycle:1.4.2"
+  implementation "androidx.camera:camera-view:1.4.2"
+}
