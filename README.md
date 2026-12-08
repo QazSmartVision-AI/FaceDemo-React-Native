@@ -215,19 +215,3 @@ throws a `FaceError` whose `code` is one of `licenseInvalid`, `licenseAppMismatc
 Each app reads its license from `src/licenses.ts`, by platform and by its application ID or
 bundle identifier. The included development licenses expire on December 31, 2027. To use your own
 license, replace it there.
-
-## Live camera
-
-Both Face Demo apps use [react-native-vision-camera](https://github.com/mrousavy/react-native-vision-camera).
-The live screen captures a frame on a short loop and runs it through the same SDK pipeline
-(detect → liveness → template → store search), identifying each frame on its own.
-
-A VisionCamera **frame processor** (a worklet handing raw frames to the SDK natively) would be
-faster, but it requires `react-native-worklets-core`, which isn't compatible with this React
-Native version here — its native library fails to load at runtime (a C++ ABI mismatch), and
-VisionCamera 4.6 pins the 1.x line. When a worklets-core / VisionCamera combination that supports
-this RN version is available, the live screen can move to a frame processor. The native
-scaffolding for that (a shared engine registry in each module, `QsvfaceEngine` on Android and
-`QsvfaceEngineStore` on iOS, plus a ready `processFrame` entry) is already in place.
-
-The module itself is camera-agnostic, so Quickstart doesn't pull in the camera.
