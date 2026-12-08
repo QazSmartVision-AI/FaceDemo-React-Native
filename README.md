@@ -38,7 +38,7 @@ prebuilt SDK inside it, and four sample apps: Quickstart and Face Demo, each in 
 a **Pro** version.
 
 ```text
-FaceDemo-ReactNative/
+FaceDemo-React-Native/
 ├── react-native-qsvface/       Face SDK module: the TS API, Android AAR, iOS XCFramework
 ├── react-native-qsvface-pro/   Face SDK Pro module: the same TS API, plus face attributes
 ├── quickstart/                 Quickstart (uses react-native-qsvface)

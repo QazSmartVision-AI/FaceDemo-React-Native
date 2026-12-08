@@ -45,14 +45,14 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/QazSmartVision-AI/FaceDemo-ReactNative.git"
+    "url": "git+https://github.com/QazSmartVision-AI/FaceDemo-React-Native.git"
   },
   "author": "QazSmartVision.AI <info@qazsmartvision.com> (https://qazsmartvision.com)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/QazSmartVision-AI/FaceDemo-ReactNative/issues"
+    "url": "https://github.com/QazSmartVision-AI/FaceDemo-React-Native/issues"
   },
-  "homepage": "https://github.com/QazSmartVision-AI/FaceDemo-ReactNative#readme",
+  "homepage": "https://github.com/QazSmartVision-AI/FaceDemo-React-Native#readme",
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
   },

@@ -11,7 +11,7 @@ Pod::Spec.new do |s|
   s.authors      = package["author"]
 
   s.platforms    = { :ios => "16.0" }
-  s.source       = { :git => "https://github.com/QazSmartVision-AI/FaceDemo-ReactNative.git", :tag => "v#{s.version}" }
+  s.source       = { :git => "https://github.com/QazSmartVision-AI/FaceDemo-React-Native.git", :tag => "v#{s.version}" }
 
   s.source_files = "ios/*.{h,m,mm,swift}"
   s.private_header_files = "ios/Qsvface.h"
