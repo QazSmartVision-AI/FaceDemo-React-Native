@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/QazSmartVision-AI/FaceDemo-Android/3873f947be69381008c5ede9001c272928a2fc51/docs/qazsmartvision-logo.png" alt="QazSmartVision.ai" width="360">
+<img src="https://github.com/user-attachments/assets/68c41b0f-2298-420b-b847-31165faaa502" alt="QazSmartVision.ai" width="480">
 
 # Face SDK — React Native samples
 
@@ -204,7 +204,6 @@ The SDK needs a license to run. Pass it to `QsvFace.create` as a string that sta
 > identifier, the platforms, and the edition you need.
 >
 > - Email: [info@qazsmartvision.com](mailto:info@qazsmartvision.com)
-> - WhatsApp: [+1 (840) 213-0884](https://wa.me/18402130884)
 
 The license is checked on the device, without a network call. If it fails, `QsvFace.create`
 throws a `FaceError` whose `code` is one of `licenseInvalid`, `licenseAppMismatch` or
