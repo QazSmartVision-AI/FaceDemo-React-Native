@@ -26,9 +26,8 @@ export function HomeScreen({ nav }: { nav: Nav }) {
       identify ? 'Identify face' : 'Enroll face',
       undefined,
       [
-        identify
-          ? { text: 'Live camera', onPress: () => nav('live') }
-          : { text: 'Take a photo', onPress: () => nav(identify ? 'identify' : 'enroll', { source: 'camera' }) },
+        ...(identify ? [{ text: 'Live camera', onPress: () => nav('live') }] : []),
+        { text: 'Take a photo', onPress: () => nav(identify ? 'identify' : 'enroll', { source: 'camera' }) },
         { text: 'Choose from gallery', onPress: () => nav(identify ? 'identify' : 'enroll', { source: 'gallery' }) },
         { text: 'Cancel', style: 'cancel' },
       ],

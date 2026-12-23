@@ -6,6 +6,7 @@ import { randomName } from './names';
 import { pickPhoto } from './pick';
 import { Config } from './config';
 import { Screen, Button, ScorePills, FaceThumb, AttributesCard, C, s } from './ui';
+import { batchEnroll, BatchEnrollResults, EnrollOutcome } from './batch';
 
 export function EnrollScreen({ params, goBack }: { params: any; goBack: () => void }) {
   const [analysis, setAnalysis] = useState<FaceAnalysis | null>(null);
@@ -13,6 +14,7 @@ export function EnrollScreen({ params, goBack }: { params: any; goBack: () => vo
   const [name, setName] = useState('');
   const [hint, setHint] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [batch, setBatch] = useState<EnrollOutcome[] | null>(null);
 
   useEffect(() => {
     (async () => {
@@ -21,8 +23,7 @@ export function EnrollScreen({ params, goBack }: { params: any; goBack: () => vo
       try {
         const a = await analyze(picked.uri, picked.mirror);
         if (a.status === 'noFace') return setError('No face was found in this photo.');
-        if (a.status === 'multipleFaces')
-          return setError(`${a.faceCount} faces were found. Use a photo with exactly one face.`);
+        if (a.status === 'multipleFaces') return setBatch(await batchEnroll(picked.uri, picked.mirror));
         const store = await getStore();
         const best = a.template ? store.search(a.template, 1)[0] : undefined;
         const similar = best && best.score >= Config.matchThreshold ? store.get(best.id) : undefined;
@@ -56,6 +57,7 @@ export function EnrollScreen({ params, goBack }: { params: any; goBack: () => vo
     }
   }
 
+  if (batch) return <BatchEnrollResults outcomes={batch} onDone={goBack} />;
   if (error) return <Screen><Text style={{ color: C.spoof, fontSize: 16 }}>{error}</Text><View style={{ height: 16 }} /><Button label="Back" onPress={goBack} outline /></Screen>;
   if (!analysis) return <Centered><ActivityIndicator /><Text style={{ marginTop: 12, color: C.mute }}>Analyzing face…</Text></Centered>;
 

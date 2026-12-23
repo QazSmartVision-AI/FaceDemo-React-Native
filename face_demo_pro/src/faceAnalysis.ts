@@ -22,7 +22,7 @@ export interface FaceAnalysis {
 }
 
 /** A square around the face with margin, kept inside the image. */
-function square(face: Face, w: number, h: number) {
+export function square(face: Face, w: number, h: number) {
   let side = Math.max(face.right - face.left, face.bottom - face.top) * 1.6;
   side = Math.min(side, w, h);
   const cx = (face.left + face.right) / 2;
