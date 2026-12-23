@@ -3333,7 +3333,7 @@ react-native-monorepo-config@^0.4.0:
     escape-string-regexp "^5.0.0"
     fast-glob "^3.3.3"
 
-"react-native-qsvface-example@file:/Users/tom/Documents/QSV/FaceDemo-ReactNative/react-native-qsvface-pro/example":
+"react-native-qsvface-example@file:/Users/tom/Documents/GitHub/FaceDemo-ReactNative/react-native-qsvface-pro/example":
   version "0.0.1"
   resolved "file:example"
   dependencies:

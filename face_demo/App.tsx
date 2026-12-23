@@ -6,6 +6,7 @@ import { EnrollScreen } from './src/EnrollScreen';
 import { IdentifyScreen } from './src/IdentifyScreen';
 import { EnrolledScreen } from './src/EnrolledScreen';
 import { LiveIdentifyScreen } from './src/LiveIdentifyScreen';
+import { QuickstartScreen } from './src/QuickstartScreen';
 import { C } from './src/ui';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
@@ -31,7 +32,7 @@ export default function App() {
   }, [stack.length, goBack]);
 
   const titles: Record<string, string> = {
-    home: '', enroll: 'Enroll face', identify: 'Identify face', enrolled: 'Enrolled faces', live: '',
+    home: '', enroll: 'Enroll face', identify: 'Identify face', enrolled: 'Enrolled faces', quickstart: 'Quickstart', live: '',
   };
   const fullscreen = top.screen === 'home' || top.screen === 'live';
 
@@ -56,6 +57,8 @@ export default function App() {
         <IdentifyScreen params={top.params} goBack={goBack} />
       ) : top.screen === 'enrolled' ? (
         <EnrolledScreen />
+      ) : top.screen === 'quickstart' ? (
+        <QuickstartScreen />
       ) : (
         <LiveIdentifyScreen goBack={goBack} />
       )}
